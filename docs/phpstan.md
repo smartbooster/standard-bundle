@@ -67,7 +67,9 @@ See the PHPStan docs on [ignoreErrors](https://phpstan.org/user-guide/ignoring-e
 
 **Security via `disallowedFunctionCalls`.**
 - PHPStan covers the *presence-based* security checks that taint analysis structurally cannot (a function is dangerous regardless of data-flow).
-- We ban, among others: `eval`, `exec`, `system`, `passthru`, `shell_exec`, `popen`, `phpinfo`, `assert`, `md5`, `sha1`, `error_reporting`, `ini_set`.
+- We ban, among others: `eval`, `exec`, `system`, `passthru`, `shell_exec`, `popen`, `phpinfo`, `assert`, `md5`, `sha1`, `error_reporting`, `ini_set`,
+  `proc_open`, `pcntl_exec`, `crypt`, `md5_file`, `sha1_file`, `str_rot13`, `ftp_*`, `mcrypt_*`, `mdecrypt_*`.
+- Banning `shell_exec` also bans the backtick operator.
 - Taint analysis such as injection/XSS (data-flow) is handled by [Psalm](psalm.md); 
 - dependency CVEs check by `composer audit`.
 

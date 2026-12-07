@@ -146,6 +146,10 @@ import skipFormatting from "eslint-config-prettier/flat"
 export default defineConfig([
   { name: "app/files-to-lint", files: ["**/*.{js,mjs}"] },
   js.configs.recommended,
+  {
+    name: "app/securite",
+    rules: { "no-eval": "error", "no-implied-eval": "error", "no-new-func": "error" },
+  },
   skipFormatting,
 ])
 ```
@@ -153,6 +157,10 @@ export default defineConfig([
 - The `files` entry declares which extensions ESLint picks up when a directory is passed on the command line: without it, only
   `.js` is linted. The sections below extend it (`.vue`, `.ts`).
 - `skipFormatting` stays **last**: on a shared rule, the last config wins.
+- `app/securite` forbids running a string as code ([`no-eval`](https://eslint.org/docs/latest/rules/no-eval),
+  [`no-implied-eval`](https://eslint.org/docs/latest/rules/no-implied-eval),
+  [`no-new-func`](https://eslint.org/docs/latest/rules/no-new-func)), which the recommended preset leaves allowed. We do not use
+  GitLab SAST, see `adr/20261207-gitlab-sast-not-used.md`. A project with a Node back end needs more than these three rules.
 
 **How to ignore files in ESLint**
 
