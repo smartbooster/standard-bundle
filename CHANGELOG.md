@@ -1,5 +1,9 @@
 CHANGELOG for 1.x
 ===================
+## v1.9.2 - (2026-12-07)
+### Fixed
+- `test.mk` replace use of yarn by npx.
+
 ## v1.9.1 - (2026-12-07)
 ### TODO When updating
 - Run `composer update smartbooster/standard-bundle && composer recipes:install smartbooster/standard-bundle --reset --force` to pick up
