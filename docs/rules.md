@@ -186,7 +186,8 @@ Only the `includes` of the config itself are read, not those of the files it inc
 ### `phpstan.disallowed-calls`
 
 **Check :** `parameters.disallowedFunctionCalls` of the PHPStan config bans the reference list of the standard : `exec`, `eval`, `system`,
-`passthru`, `shell_exec`, `phpinfo`, `popen`, `md5`, `sha1`, `assert`, `error_reporting`, `ini_set`. A project can ban more, not less.
+`passthru`, `shell_exec`, `phpinfo`, `popen`, `md5`, `sha1`, `assert`, `error_reporting`, `ini_set`, `proc_open`, `pcntl_exec`, `crypt`,
+`md5_file`, `sha1_file`, `str_rot13`, `ftp_*`, `mcrypt_*`, `mdecrypt_*`. A project can ban more, not less.
 
 ```neon
 # phpstan.neon
@@ -198,7 +199,7 @@ parameters:
         -
             function: 'eval()'
             message: 'for security reasons.'
-        # ... the 12 functions of the list
+        # ... the 21 entries of the list
 ```
 
 **Why :** These calls open security holes (command execution, broken hashes) or hide errors at runtime. Whether a function is dangerous does not depend

@@ -30,7 +30,6 @@ abstract class AbstractWebTestCase extends WebTestCase
     {
         parent::tearDown();
         // https://github.com/liip/LiipTestFixturesBundle/pull/196/files
-        // qa: False positive - unsetting releases the DB tool service between tests, no property hooks are defined @phpstan-ignore unset.possiblyHookedProperty
         unset($this->databaseTool);
 
         // avoid memory leaks

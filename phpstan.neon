@@ -48,6 +48,33 @@ parameters:
         -
             function: 'ini_set()'
             message: 'configure PHP through php.ini / the environment, not at runtime.'
+        -
+            function: 'proc_open()'
+            message: 'for security reasons. Use Symfony Process component instead.'
+        -
+            function: 'pcntl_exec()'
+            message: 'for security reasons. Use Symfony Process component instead.'
+        -
+            function: 'crypt()'
+            message: 'use password_hash() instead.'
+        -
+            function: 'md5_file()'
+            message: 'md5 is cryptographically broken. Use hash_file() with a strong algorithm.'
+        -
+            function: 'sha1_file()'
+            message: 'sha1 is cryptographically broken. Use hash_file() with a strong algorithm.'
+        -
+            function: 'str_rot13()'
+            message: 'str_rot13 is not encryption.'
+        -
+            function: 'ftp_*()'
+            message: 'FTP is not encrypted. Use SFTP instead.'
+        -
+            function: 'mcrypt_*()'
+            message: 'mcrypt is removed from PHP. Use sodium or openssl.'
+        -
+            function: 'mdecrypt_*()'
+            message: 'mcrypt is removed from PHP. Use sodium or openssl.'
     doctrine:
         allowNullablePropertyForRequiredField: true
     friendly:
