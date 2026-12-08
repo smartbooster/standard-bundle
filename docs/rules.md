@@ -103,24 +103,35 @@ composer-validate:
 
 ### `infra.mysql-version`
 
-**Check :** `MYSQL_VERSION` in `.env` is a full version, patch included (`8.4.8`, not `8.4`). Not applicable when `composer.json`
-has no Doctrine (`doctrine/orm`, `doctrine/dbal` or `doctrine/doctrine-bundle`).
+**Check :** `MYSQL_ADDON_VERSION` in `.env` is the minor version of MySQL, without patch (`8.4`, not `8.4.8`), and the former
+`MYSQL_VERSION` is no longer declared. Not applicable when `composer.json` has no Doctrine (`doctrine/orm`, `doctrine/dbal` or
+`doctrine/doctrine-bundle`).
 
 ```dotenv
 # .env
-MYSQL_VERSION=8.4.8
+MYSQL_ADDON_VERSION=8.4
 ```
 
 ```yaml
 # config/packages/doctrine.yaml
 doctrine:
     dbal:
-        server_version: "%env(resolve:MYSQL_VERSION)%"
+        server_version: "%env(resolve:MYSQL_ADDON_VERSION)%.0"
 ```
 
-**Why :** `MYSQL_VERSION` is the MySQL version of the production server, and the Docker box aligns on it. Doctrine needs it as
-`doctrine.dbal.server_version` to pick the right SQL platform without connecting to the database, and it expects the exact server
-version, patch included.
+```yaml
+# docker-compose.yml
+services:
+    mysql:
+        image: mysql:${MYSQL_ADDON_VERSION}
+```
+
+**Why :** `MYSQL_ADDON_VERSION` is the variable of the Clever Cloud MySQL add-on : it gives the minor version of the production server,
+and the Docker box aligns on it. Doctrine needs it as `doctrine.dbal.server_version` to pick the right SQL platform without connecting
+to the database. The minor is enough : DBAL only compares the version to the thresholds of its platforms (`8.0.0`, `8.4.0`), so `8.4.0`
+and `8.4.8` give the same platform and the same SQL. A patch would bring nothing to Doctrine, and would have to follow every patch
+upgrade of the server. The `.0` is required : for `version_compare()`, `8.4` is lower than `8.4.0`, so Doctrine would pick the MySQL 8.0
+platform and trigger a deprecation. A `MYSQL_VERSION` left next to it would be a second source of the same version.
 
 ## PHPStan
 

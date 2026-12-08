@@ -1,5 +1,14 @@
 CHANGELOG for 1.x
 ===================
+## v1.10.0 - (2026-12-08)
+### TODO When updating
+- Doctrine projects : replace `MYSQL_VERSION` (`8.4.8`) by `MYSQL_ADDON_VERSION` with the minor only (`8.4`) in `.env`, the Docker box
+  (`image: mysql:${MYSQL_ADDON_VERSION}`) and the CI, and set `doctrine.dbal.server_version` to `"%env(resolve:MYSQL_ADDON_VERSION)%.0"`
+
+### Changed
+- `docs/rules.md` : the [`infra.mysql-version` rule](docs/rules.md#inframysql-version) checks `MYSQL_ADDON_VERSION` (the Clever Cloud
+  add-on variable) declared with the minor only, and that the former `MYSQL_VERSION` is no longer declared
+
 ## v1.9.2 - (2026-12-07)
 ### Fixed
 - `test.mk` replace use of yarn by npx.
